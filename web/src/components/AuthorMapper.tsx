@@ -43,8 +43,9 @@ export function AuthorMapper({ messages, onConfirm }: AuthorMapperProps) {
   }
 
   return (
-    <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div>
+    <main className="screen">
+    <section style={{ maxWidth: 760, width: '100%', padding: '0 2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <div className="screen-head">
         <h2>Match people across platforms</h2>
         <p>
           Found {rawAuthors.length} distinct name{rawAuthors.length === 1 ? '' : 's'} across your files. If the same person shows up under
@@ -70,21 +71,21 @@ export function AuthorMapper({ messages, onConfirm }: AuthorMapperProps) {
       </div>
 
       {canonicalAuthors.length < 2 && (
-        <div className="chip" style={{ background: 'var(--peach-light)' }}>
+        <div className="chip" style={{ background: 'var(--peach-light)', alignSelf: 'center', textAlign: 'center' }}>
           Need at least 2 distinct people to compare. Rename some entries above so they don't all collapse into one.
         </div>
       )}
 
       {canonicalAuthors.length === 2 && (
-        <div className="chip" style={{ width: 'fit-content' }}>
+        <div className="chip" style={{ width: 'fit-content', alignSelf: 'center' }}>
           Analyzing: <strong>&nbsp;{canonicalAuthors[0].author}</strong> &amp; <strong>{canonicalAuthors[1].author}</strong>
         </div>
       )}
 
       {canonicalAuthors.length > 2 && (
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <div style={{ fontSize: '0.85rem', opacity: 0.7 }}>Pick 2 or more people to compare:</div>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ fontSize: '0.85rem', opacity: 0.7, textAlign: 'center' }}>Pick 2 or more people to compare:</div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             {canonicalAuthors.map(({ author, count }) => (
               <button
                 key={author}
@@ -98,9 +99,10 @@ export function AuthorMapper({ messages, onConfirm }: AuthorMapperProps) {
         </div>
       )}
 
-      <button className="btn" disabled={canonicalAuthors.length < 2 || effectiveSelected.length < 2} onClick={handleContinue} style={{ alignSelf: 'flex-start' }}>
+      <button className="btn" disabled={canonicalAuthors.length < 2 || effectiveSelected.length < 2} onClick={handleContinue} style={{ alignSelf: 'center' }}>
         Continue to dashboard
       </button>
     </section>
+    </main>
   );
 }

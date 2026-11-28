@@ -61,12 +61,12 @@ export function Dropzone({ onReady, accept = '.csv,.json,.txt', title = 'Drag in
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
         style={{
-          border: `2px dashed ${dragOver ? 'var(--peach)' : 'var(--sage-light)'}`,
+          border: `2px dashed ${dragOver ? 'var(--peach)' : 'var(--neutral-line)'}`,
           borderRadius: 16,
           padding: '2.5rem 1.5rem',
           textAlign: 'center',
           cursor: 'pointer',
-          background: dragOver ? 'var(--peach-light)' : 'var(--cream-dark)',
+          background: dragOver ? 'var(--peach-light)' : 'var(--paper)',
           transition: 'background-color 0.15s, border-color 0.15s',
         }}
       >

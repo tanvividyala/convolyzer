@@ -118,16 +118,18 @@ const TITLES: Record<PlatformRoute, string> = {
 
 export function PlatformPage({ route, onBack, onReady }: PlatformPageProps) {
   return (
-    <section style={{ maxWidth: route === 'imessage' ? 1040 : 760, margin: '0 auto', padding: '2rem 2rem 3rem', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <button type="button" className="btn btn-ghost" onClick={onBack} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+    <main className="screen">
+    <section className="platform-page" style={{ maxWidth: route === 'imessage' ? 1040 : 760, padding: '0 2rem', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <button type="button" className="btn btn-ghost" onClick={onBack} style={{ alignSelf: 'center', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
         <ArrowLeft size={16} aria-hidden="true" />
         All sources
       </button>
-      <h2 style={{ marginBottom: 0 }}>{TITLES[route]}</h2>
+      <h2 style={{ marginBottom: 0, textAlign: 'center' }}>{TITLES[route]}</h2>
       {route === 'imessage' && <IMessageGuide onReady={onReady} />}
       {route === 'instagram' && <InstagramGuide onReady={onReady} />}
       {route === 'discord' && <DiscordGuide onReady={onReady} />}
       {route === 'other' && <OtherGuide onReady={onReady} />}
     </section>
+    </main>
   );
 }
