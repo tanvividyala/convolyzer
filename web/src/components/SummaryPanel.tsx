@@ -5,9 +5,9 @@ import { computeDailyCounts } from '../lib/stats';
 import { summarizeDay, type SummaryResult } from '../lib/anthropic';
 
 const MODELS = [
-  { value: 'claude-haiku-4-5-20251001', label: 'Claude Haiku 4.5 (fastest, cheapest)' },
-  { value: 'claude-sonnet-5', label: 'Claude Sonnet 5' },
-  { value: 'claude-opus-4-8', label: 'Claude Opus 4.8 (most capable)' },
+  { value: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (fastest, cheapest)' },
+  { value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
+  { value: 'claude-opus-5-5', label: 'Claude Opus 5.5 (most capable)' },
 ];
 
 const CARD_ACCENTS = ['var(--peach)', 'var(--sage)', 'var(--blue)', 'var(--red)'];

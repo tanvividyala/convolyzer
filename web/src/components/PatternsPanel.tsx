@@ -5,9 +5,9 @@ import { detectPatterns, countByPatternAndAuthor, NEGATIVE_PATTERNS, POSITIVE_PA
 import { PatternTimeline } from './PatternTimeline';
 
 const MODELS = [
-  { value: 'claude-sonnet-5', label: 'Claude Sonnet 5 (recommended)' },
-  { value: 'claude-haiku-4-5-20251001', label: 'Claude Haiku 4.5 (cheaper)' },
-  { value: 'claude-opus-4-8', label: 'Claude Opus 4.8 (most capable)' },
+  { value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (recommended)' },
+  { value: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (cheaper)' },
+  { value: 'claude-opus-5-5', label: 'Claude Opus 5.5 (most capable)' },
 ];
 
 interface PatternsPanelProps {
