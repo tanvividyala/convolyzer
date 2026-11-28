@@ -331,3 +331,57 @@ select:focus-visible,
   align-self: center;
   max-width: 60ch;
 }
+
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+.chart-range {
+  margin-right: auto;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.chart-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--paper);
+  border: 1.5px solid var(--neutral-line);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--green-dark);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.chart-tool:hover:not(:disabled) {
+  border-color: var(--peach);
+}
+.chart-tool.active {
+  background: var(--peach-light);
+  border-color: var(--peach);
+}
+.chart-tool:disabled {
+  color: var(--sage);
+  background: transparent;
+  cursor: default;
+}
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--neutral-line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.78rem;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 2;
+}

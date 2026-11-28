@@ -34,7 +34,7 @@ export function TrendsPanel({ messages, authors }: TrendsPanelProps) {
             </button>
           ))}
         </div>
-        <LineChart labels={labels} series={series} />
+        <LineChart labels={labels} series={series} zoomable />
         <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
           {series.map((s) => (
             <div key={s.name} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem' }}>
