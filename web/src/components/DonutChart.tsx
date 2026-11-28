@@ -23,7 +23,7 @@ export function DonutChart({ data, size = 220 }: DonutChartProps) {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <svg aria-hidden="true" width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <circle cx={radius} cy={radius} r={innerRadius} fill="none" stroke="var(--cream)" strokeWidth={stroke} />
         {segments.map((seg, i) => (
           <circle

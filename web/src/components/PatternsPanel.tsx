@@ -52,7 +52,6 @@ export function PatternsPanel({ turns, authors }: PatternsPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 7 · Communication</div>
       <h2>Communication Patterns Observed</h2>
       <p style={{ marginBottom: '0.5rem' }}>
         AI scans for patterns from Gottman's relationship research: criticism, defensiveness, contempt, stonewalling, and the healthier
@@ -115,7 +114,7 @@ export function PatternsPanel({ turns, authors }: PatternsPanelProps) {
                     {activeFlags.map((f, i) => (
                       <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                          <span className="chip" style={{ background: PATTERN_COLORS[f.pattern], color: '#fff' }}>
+                          <span className="chip" style={{ background: PATTERN_COLORS[f.pattern], color: 'var(--green-dark)' }}>
                             {PATTERN_LABELS[f.pattern]}
                           </span>
                           <span style={{ fontSize: '0.78rem', opacity: 0.7 }}>

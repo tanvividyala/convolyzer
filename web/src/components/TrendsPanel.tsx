@@ -25,7 +25,6 @@ export function TrendsPanel({ messages, authors }: TrendsPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 1 · Activity</div>
       <h2>Messages Over Time</h2>
       <div className="card">
         <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>

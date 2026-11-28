@@ -45,8 +45,7 @@ export function AuthorMapper({ messages, onConfirm }: AuthorMapperProps) {
   return (
     <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <div>
-        <div className="section-label">Step 2 · Match people across platforms</div>
-        <h2>Who's who?</h2>
+        <h2>Match people across platforms</h2>
         <p>
           Found {rawAuthors.length} distinct name{rawAuthors.length === 1 ? '' : 's'} across your files. If the same person shows up under
           different names on different platforms, rename them to match so they're counted as one.
@@ -100,7 +99,7 @@ export function AuthorMapper({ messages, onConfirm }: AuthorMapperProps) {
       )}
 
       <button className="btn" disabled={canonicalAuthors.length < 2 || effectiveSelected.length < 2} onClick={handleContinue} style={{ alignSelf: 'flex-start' }}>
-        Continue to dashboard →
+        Continue to dashboard
       </button>
     </section>
   );

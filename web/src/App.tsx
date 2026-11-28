@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ExportGuide } from './components/ExportGuide';
 import { Dropzone } from './components/Dropzone';
+import { ChatDbImporter } from './components/ChatDbImporter';
 import { AuthorMapper } from './components/AuthorMapper';
 import { LoadingScreen } from './components/LoadingScreen';
 import { QuickStats } from './components/QuickStats';
@@ -80,10 +81,11 @@ function App() {
           <Hero />
           <ExportGuide />
           <Dropzone onReady={handleFilesReady} />
+          <ChatDbImporter onReady={handleFilesReady} />
           <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '0.85rem', opacity: 0.6, marginBottom: '0.75rem' }}>No chats to upload right now?</div>
             <button className="btn btn-ghost" onClick={handleUseSampleData}>
-              Try it with sample data →
+              Try it with sample data
             </button>
           </section>
         </>

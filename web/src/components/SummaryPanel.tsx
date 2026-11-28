@@ -72,7 +72,6 @@ export function SummaryPanel({ messages, authors }: SummaryPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 4 · AI Recaps</div>
       <h2>Daily Summaries</h2>
       <p style={{ marginBottom: '1.25rem' }}>
         Pick a day and AI will read through it and split it back out into the different conversations you had.
@@ -141,7 +140,7 @@ export function SummaryPanel({ messages, authors }: SummaryPanelProps) {
           </>
         )}
 
-        {!apiKey && <div style={{ fontSize: '0.85rem', opacity: 0.6 }}>Paste your Anthropic API key to unlock day summaries. It's only used in your browser, never stored.</div>}
+        {!apiKey && <div style={{ fontSize: '0.85rem', opacity: 0.6 }}>Paste your Anthropic API key to enable day summaries. It's only used in your browser, never stored.</div>}
 
         {error && <div style={{ color: 'var(--red)', fontSize: '0.88rem' }}>{error}</div>}
 
@@ -170,7 +169,7 @@ export function SummaryPanel({ messages, authors }: SummaryPanelProps) {
             </div>
 
             <button className="btn btn-ghost" style={{ alignSelf: 'flex-start' }} onClick={handleDownload}>
-              💾 Download
+              Download
             </button>
           </div>
         )}

@@ -41,7 +41,7 @@ export function StackedAreaChart({ labels, series, height = 320 }: StackedAreaCh
   });
 
   return (
-    <svg width="100%" viewBox={`0 0 ${WIDTH} ${height}`} style={{ display: 'block', overflow: 'visible' }}>
+    <svg aria-hidden="true" width="100%" viewBox={`0 0 ${WIDTH} ${height}`} style={{ display: 'block', overflow: 'visible' }}>
       {TICKS.map((v) => {
         const y = yFor(v);
         return (
