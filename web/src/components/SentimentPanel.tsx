@@ -39,7 +39,6 @@ export function SentimentPanel({ turns, authors }: SentimentPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 3 · Sentiment</div>
       <h2>Emotional Trajectory</h2>
       <p style={{ marginBottom: '1.25rem' }}>
         A sentiment score for every message, scored instantly in your browser, rolled up into a year-view mood grid and a trend line.
@@ -49,10 +48,10 @@ export function SentimentPanel({ turns, authors }: SentimentPanelProps) {
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           <button className={`pill-toggle${view === 'calendar' ? ' active' : ''}`} onClick={() => setView('calendar')}>
-            📅 Mood calendar
+            Mood calendar
           </button>
           <button className={`pill-toggle${view === 'trend' ? ' active' : ''}`} onClick={() => setView('trend')}>
-            📈 Trend line
+            Trend line
           </button>
         </div>
 

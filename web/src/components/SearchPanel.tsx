@@ -68,7 +68,6 @@ export function SearchPanel({ turns }: SearchPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 6 · Search</div>
       <h2>Semantic Search</h2>
       <p style={{ marginBottom: '1.25rem' }}>
         Ask "when did we talk about X" and get the relevant moments back, matched by meaning, not just exact words. Pick a date range,
@@ -131,7 +130,7 @@ export function SearchPanel({ turns }: SearchPanelProps) {
                   <div key={hit.chunk.chunkId} style={{ background: 'var(--cream)', borderRadius: 10, padding: '1rem 1.25rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                       <span style={{ fontSize: '0.76rem', opacity: 0.65, fontFamily: 'DM Mono, monospace' }}>
-                        {format(hit.chunk.startTime, 'MMM d, yyyy')} · turns {hit.chunk.startTurn}–{hit.chunk.endTurn}
+                        {format(hit.chunk.startTime, 'MMM d, yyyy')}, turns {hit.chunk.startTurn} to {hit.chunk.endTurn}
                       </span>
                       <span className="chip">{(hit.score * 100).toFixed(0)}% match</span>
                     </div>

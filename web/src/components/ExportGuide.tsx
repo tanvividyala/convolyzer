@@ -17,7 +17,7 @@ export function ExportGuide() {
             <a href="https://github.com/reagentx/imessage-exporter" target="_blank" rel="noreferrer">
               imessage-exporter
             </a>
-            .
+            . On a Mac you can also skip the export tool and read your Messages database in this browser tab, using the chat.db reader below the upload box.
           </p>
 
           <h3 style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>Instagram</h3>

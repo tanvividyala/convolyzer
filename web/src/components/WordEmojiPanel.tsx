@@ -23,7 +23,6 @@ export function WordEmojiPanel({ turns, authors }: WordEmojiPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 3 · Language</div>
       <h2>Word &amp; Emoji Analysis</h2>
       <p style={{ marginBottom: '1.25rem' }}>Track a specific word over time, or see what comes up most often overall.</p>
 

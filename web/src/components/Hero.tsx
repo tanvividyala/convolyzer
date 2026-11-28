@@ -1,9 +1,6 @@
 export function Hero() {
   return (
     <section style={{ maxWidth: 760, margin: '0 auto', padding: '3.5rem 2rem 2rem', textAlign: 'center' }}>
-      <div className="section-label" style={{ textAlign: 'center' }}>
-        Message History Analysis
-      </div>
       <h1>
         Drop in your chats.
         <br />

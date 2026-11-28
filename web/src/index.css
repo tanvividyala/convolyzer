@@ -1,3 +1,7 @@
+/* Hallmark · shape: kept · genre: modern-minimal · theme: brand · redesign: restyle
+ * paper: cream #fbf6e9 · accent: peach #f1a97a · display: Cooper Md BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+ * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, section order unchanged */
 @font-face {
   font-family: 'Cooper Md BT';
   src: url('/Cooper-Md-BT-Medium.ttf') format('truetype');
@@ -16,6 +20,11 @@
   --peach: #f1a97a;
   --peach-light: #f9d4ba;
   --blue: #5b8fc9;
+  --paper: #fffcf3;
+  --font-display: 'Cooper Md BT', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --shadow-card: 0 4px 20px color-mix(in srgb, var(--green-dark) 8%, transparent);
 }
 
 *,
@@ -29,10 +38,11 @@
 html,
 body {
   min-height: 100%;
+  overflow-x: clip;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   background: var(--cream);
   color: var(--green-dark);
   line-height: 1.65;
@@ -47,7 +57,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: 'Cooper Md BT', serif;
+  font-family: var(--font-display);
   color: var(--green-dark);
 }
 
@@ -71,37 +81,41 @@ strong {
   opacity: 1;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 .section-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--red);
+  color: var(--green-dark);
+  opacity: 0.7;
   margin-bottom: 0.6rem;
 }
 
 .card {
-  background: #fff;
+  background: var(--paper);
   border-radius: 14px;
   padding: 1.75rem;
-  box-shadow: 0 4px 20px rgba(46, 64, 40, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .btn {
   background: var(--peach);
-  color: #fff;
+  color: var(--green-dark);
   border: none;
   border-radius: 8px;
   padding: 0.55rem 1.25rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }
 .btn:hover {
-  background: #bf7248;
+  background: var(--peach-light);
 }
 .btn:active {
   transform: scale(0.97);
@@ -152,15 +166,15 @@ strong {
   border: 1.5px solid var(--sage-light);
   border-radius: 8px;
   padding: 0.45rem 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   cursor: pointer;
   color: var(--green-dark);
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .pill-toggle.active {
   background: var(--peach);
-  color: #fff;
+  color: var(--green-dark);
   border-color: var(--peach);
 }
 
@@ -168,7 +182,7 @@ input[type='text'],
 input[type='password'],
 input[type='date'],
 select {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--green-dark);
   background: var(--cream);
@@ -182,4 +196,23 @@ input[type='date']:focus,
 select:focus {
   outline: none;
   border-color: var(--peach);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

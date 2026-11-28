@@ -64,10 +64,9 @@ export function Dropzone({ onReady }: DropzoneProps) {
           textAlign: 'center',
           cursor: 'pointer',
           background: dragOver ? 'var(--peach-light)' : 'var(--cream-dark)',
-          transition: 'all 0.15s',
+          transition: 'background-color 0.15s, border-color 0.15s',
         }}
       >
-        <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>💬</div>
         <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Drag in conversation exports</div>
         <div style={{ fontSize: '0.85rem', opacity: 0.7 }}>
           CSV, JSON, or TXT from iMessage, Instagram, Discord, Google Chat. Drop as many files as you want.
@@ -130,7 +129,7 @@ export function Dropzone({ onReady }: DropzoneProps) {
           style={{ marginTop: '1.25rem', width: '100%' }}
           onClick={() => onReady(okFiles.map((e) => e.result.parsed))}
         >
-          Analyze {totalMessages} messages from {okFiles.length} file{okFiles.length === 1 ? '' : 's'} →
+          Analyze {totalMessages} messages from {okFiles.length} file{okFiles.length === 1 ? '' : 's'}
         </button>
       )}
     </section>

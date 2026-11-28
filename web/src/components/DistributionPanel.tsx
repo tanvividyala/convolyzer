@@ -36,7 +36,6 @@ export function DistributionPanel({ turns, authors }: DistributionPanelProps) {
 
   return (
     <div>
-      <div className="section-label">Section 2 · Distribution</div>
       <h2>Who's Talking More?</h2>
       <p style={{ marginBottom: '1.25rem' }}>Message share within a date range, overall and broken out over time.</p>
 
