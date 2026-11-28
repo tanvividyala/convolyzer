@@ -36,7 +36,10 @@ If the whole day is really just one topic, return a single-element array.`;
     max_tokens: 4096,
   });
 
-  const raw = response.content[0]?.type === 'text' ? response.content[0].text : '';
+  const raw = responseText(response.content);
+  if (!raw.trim()) {
+    throw new Error(`The model returned no text (stop reason: ${response.stop_reason ?? 'unknown'}). Try again or pick another model.`);
+  }
 
   return {
     topics: parseTopics(raw),
@@ -45,12 +48,31 @@ If the whole day is really just one topic, return a single-element array.`;
   };
 }
 
-function parseTopics(raw: string): TopicSummary[] {
+/**
+ * Newer models can put other blocks (such as thinking) ahead of the answer, so
+ * the reply is every text block joined, never just the first block.
+ */
+export function responseText(content: Anthropic.Messages.ContentBlock[]): string {
+  return content
+    .filter((block): block is Anthropic.Messages.TextBlock => block.type === 'text')
+    .map((block) => block.text)
+    .join('');
+}
+
+/** Pulls the JSON array out of a reply that may wrap it in code fences or a sentence. */
+export function extractJsonArray(raw: string): string {
   const cleaned = raw
     .trim()
     .replace(/^```(json)?/i, '')
     .replace(/```$/, '')
     .trim();
+  const first = cleaned.indexOf('[');
+  const last = cleaned.lastIndexOf(']');
+  return first >= 0 && last > first ? cleaned.slice(first, last + 1) : cleaned.slice(Math.max(0, first));
+}
+
+function parseTopics(raw: string): TopicSummary[] {
+  const cleaned = extractJsonArray(raw);
   try {
     const parsed = JSON.parse(cleaned);
     if (Array.isArray(parsed)) {

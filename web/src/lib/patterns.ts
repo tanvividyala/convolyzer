@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Pattern, PatternFlag, Turn } from '../types';
+import { responseText } from './anthropic';
 
 const SYSTEM = `You are analyzing a conversation for communication patterns drawn from Gottman's research on relationship dynamics. For each turn where a pattern is present, identify:
 
@@ -112,7 +113,7 @@ export async function detectPatterns(opts: {
     inputTokens += response.usage.input_tokens;
     outputTokens += response.usage.output_tokens;
 
-    const raw = response.content[0]?.type === 'text' ? response.content[0].text : '';
+    const raw = responseText(response.content);
     for (const rf of parseFlags(raw)) {
       const pattern = rf.pattern as Pattern;
       if (typeof rf.turn_index !== 'number' || !VALID.has(pattern)) continue;
