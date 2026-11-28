@@ -1,12 +1,20 @@
-import { Camera, Headphones, MessageCircle, type LucideIcon } from 'lucide-react';
+import { siDiscord, siImessage, siInstagram, type SimpleIcon } from 'simple-icons';
 
 export type PlatformRoute = 'imessage' | 'instagram' | 'discord' | 'other';
 
-const OPTIONS: { id: PlatformRoute; name: string; detail: string; Icon: LucideIcon }[] = [
-  { id: 'imessage', name: 'iMessage', detail: 'Mac database or txt export', Icon: MessageCircle },
-  { id: 'instagram', name: 'Instagram', detail: 'JSON from your data download', Icon: Camera },
-  { id: 'discord', name: 'Discord', detail: 'CSV from DiscordChatExporter', Icon: Headphones },
+const OPTIONS: { id: PlatformRoute; name: string; detail: string; icon: SimpleIcon }[] = [
+  { id: 'imessage', name: 'iMessage', detail: 'Mac database or txt export', icon: siImessage },
+  { id: 'instagram', name: 'Instagram', detail: 'JSON from your data download', icon: siInstagram },
+  { id: 'discord', name: 'Discord', detail: 'CSV from DiscordChatExporter', icon: siDiscord },
 ];
+
+function BrandIcon({ icon, id }: { icon: SimpleIcon; id: PlatformRoute }) {
+  return (
+    <svg className={`brand-icon brand-icon--${id}`} viewBox="0 0 24 24" width={40} height={40} aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
+}
 
 interface PlatformPickerProps {
   onPick: (route: PlatformRoute) => void;
@@ -15,11 +23,11 @@ interface PlatformPickerProps {
 
 export function PlatformPicker({ onPick, onSample }: PlatformPickerProps) {
   return (
-    <section style={{ maxWidth: 860, margin: '0 auto', padding: '0 2rem 3rem' }}>
+    <section style={{ maxWidth: 860, margin: '0 auto', padding: '0 2rem', width: '100%' }}>
       <div className="platform-grid">
-        {OPTIONS.map(({ id, name, detail, Icon }) => (
+        {OPTIONS.map(({ id, name, detail, icon }) => (
           <button key={id} type="button" className="platform-card" onClick={() => onPick(id)}>
-            <Icon size={36} strokeWidth={1.6} aria-hidden="true" />
+            <BrandIcon icon={icon} id={id} />
             <span className="platform-name">{name}</span>
             <span className="platform-detail">{detail}</span>
           </button>

@@ -98,10 +98,10 @@ function App() {
 
       {stage === 'upload' && (
         route === null ? (
-          <>
+          <main className="landing">
             <Hero />
             <PlatformPicker onPick={goTo} onSample={handleUseSampleData} />
-          </>
+          </main>
         ) : (
           <PlatformPage route={route} onBack={() => goTo(null)} onReady={handleFilesReady} />
         )
