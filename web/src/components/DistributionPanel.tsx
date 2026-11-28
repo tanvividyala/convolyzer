@@ -6,7 +6,7 @@ import { buildProportionTrend } from '../lib/distribution';
 import { DonutChart } from './DonutChart';
 import { StackedAreaChart } from './StackedAreaChart';
 
-const COLORS = ['#f1a97a', '#5b8fc9', '#d85455', '#91ad94'];
+const COLORS = ['#eda23e', '#5f9385', '#e2645d', '#8ba07e'];
 const FREQUENCIES = ['Daily', 'Weekly', 'Monthly'] as const;
 type ProportionFrequency = (typeof FREQUENCIES)[number];
 
@@ -36,8 +36,8 @@ export function DistributionPanel({ turns, authors }: DistributionPanelProps) {
 
   return (
     <div>
-      <h2>Who's Talking More?</h2>
-      <p style={{ marginBottom: '1.25rem' }}>Message share within a date range, overall and broken out over time.</p>
+      <h2>Who talks more</h2>
+      <p style={{ marginBottom: '1.25rem' }}>Each person's share of messages in a date range, overall and over time.</p>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>

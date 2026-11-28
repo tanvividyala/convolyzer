@@ -52,10 +52,10 @@ export function MirroringPanel({ turns, authors }: MirroringPanelProps) {
 
   return (
     <div>
-      <h2>Linguistic Accommodation</h2>
+      <h2>Mirroring</h2>
       <p style={{ marginBottom: '1.25rem' }}>
-        How much {speakers[0]} and {speakers[1]} shift their language toward each other over time. Each window's score is the cosine
-        similarity of the two speakers' text embeddings; a rising line means they're starting to sound more alike.
+        Whether {speakers[0]} and {speakers[1]} start to write like each other over time. Each window's score is the cosine
+        similarity of their text embeddings, so a rising line means they sound more alike.
       </p>
 
       {authors.length > 2 && (
@@ -85,16 +85,16 @@ export function MirroringPanel({ turns, authors }: MirroringPanelProps) {
               domain={[0, 1]}
               ticks={[1, 0.75, 0.5, 0.25, 0]}
               series={[
-                { name: 'Style similarity', color: '#5b8fc9', values: windows.map((w) => w.similarity) },
-                { name: 'Sentence-length gap', color: '#f1a97a', values: featureGap(windows, 'avgSentenceLength') },
-                { name: 'Emoji-rate gap', color: '#91ad94', values: featureGap(windows, 'emojiRate') },
+                { name: 'Style similarity', color: '#5f9385', values: windows.map((w) => w.similarity) },
+                { name: 'Sentence-length gap', color: '#eda23e', values: featureGap(windows, 'avgSentenceLength') },
+                { name: 'Emoji-rate gap', color: '#8ba07e', values: featureGap(windows, 'emojiRate') },
               ]}
             />
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               {[
-                ['Style similarity', '#5b8fc9'],
-                ['Sentence-length gap', '#f1a97a'],
-                ['Emoji-rate gap', '#91ad94'],
+                ['Style similarity', '#5f9385'],
+                ['Sentence-length gap', '#eda23e'],
+                ['Emoji-rate gap', '#8ba07e'],
               ].map(([name, color]) => (
                 <div key={name} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem' }}>
                   <span style={{ width: 10, height: 10, borderRadius: '50%', background: color }} />

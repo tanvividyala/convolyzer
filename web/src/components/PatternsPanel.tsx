@@ -52,14 +52,14 @@ export function PatternsPanel({ turns, authors }: PatternsPanelProps) {
 
   return (
     <div>
-      <h2>Communication Patterns Observed</h2>
+      <h2>Communication patterns</h2>
       <p style={{ marginBottom: '0.5rem' }}>
-        AI scans for patterns from Gottman's relationship research: criticism, defensiveness, contempt, stonewalling, and the healthier
-        counterparts of validation and repair attempts.
+        Claude looks for the patterns from Gottman's relationship research (criticism, defensiveness, contempt and stonewalling) and
+        for validation and repair attempts, which tend to offset them.
       </p>
       <p style={{ fontSize: '0.82rem', opacity: 0.7, marginBottom: '1.25rem' }}>
-        These are observations, not a diagnosis. A model can misread sarcasm between close friends, so treat every flag as a prompt to look,
-        not a verdict, and mark the ones it gets wrong.
+        None of this is a diagnosis. A model can misread sarcasm between close friends, so read each flag as something to check and mark
+        the ones it gets wrong.
       </p>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>

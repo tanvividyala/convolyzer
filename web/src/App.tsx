@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Message, ParsedFile } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ExportGuide } from './components/ExportGuide';
-import { Dropzone } from './components/Dropzone';
-import { ChatDbImporter } from './components/ChatDbImporter';
+import { PlatformPicker, type PlatformRoute } from './components/PlatformPicker';
+import { PlatformPage } from './components/PlatformPage';
 import { AuthorMapper } from './components/AuthorMapper';
 import { LoadingScreen } from './components/LoadingScreen';
 import { QuickStats } from './components/QuickStats';
@@ -20,8 +19,28 @@ import { generateSampleMessages } from './lib/sampleData';
 
 type Stage = 'upload' | 'map-authors' | 'loading' | 'dashboard';
 
+const ROUTES: PlatformRoute[] = ['imessage', 'instagram', 'discord', 'other'];
+
+function readRoute(): PlatformRoute | null {
+  const hash = window.location.hash.replace('#', '') as PlatformRoute;
+  return ROUTES.includes(hash) ? hash : null;
+}
+
 function App() {
   const [stage, setStage] = useState<Stage>('upload');
+  const [route, setRoute] = useState<PlatformRoute | null>(readRoute);
+
+  useEffect(() => {
+    const onHash = () => setRoute(readRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  function goTo(next: PlatformRoute | null) {
+    window.location.hash = next ?? '';
+    setRoute(next);
+    window.scrollTo(0, 0);
+  }
   const [rawMessages, setRawMessages] = useState<Message[]>([]);
   const [pending, setPending] = useState<{ messages: Message[]; authors: string[] } | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -70,6 +89,7 @@ function App() {
     setAuthors([]);
     setPending(null);
     setStage('upload');
+    goTo(null);
   }
 
   return (
@@ -77,18 +97,14 @@ function App() {
       <Header />
 
       {stage === 'upload' && (
-        <>
-          <Hero />
-          <ExportGuide />
-          <Dropzone onReady={handleFilesReady} />
-          <ChatDbImporter onReady={handleFilesReady} />
-          <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem', textAlign: 'center' }}>
-            <div style={{ fontSize: '0.85rem', opacity: 0.6, marginBottom: '0.75rem' }}>No chats to upload right now?</div>
-            <button className="btn btn-ghost" onClick={handleUseSampleData}>
-              Try it with sample data
-            </button>
-          </section>
-        </>
+        route === null ? (
+          <>
+            <Hero />
+            <PlatformPicker onPick={goTo} onSample={handleUseSampleData} />
+          </>
+        ) : (
+          <PlatformPage route={route} onBack={() => goTo(null)} onReady={handleFilesReady} />
+        )
       )}
 
       {stage === 'map-authors' && <AuthorMapper messages={rawMessages} onConfirm={handleAuthorsConfirmed} />}
@@ -102,7 +118,7 @@ function App() {
               Dashboard
             </div>
             <button className="btn btn-ghost" onClick={handleReset}>
-              ← Start over
+              Start over
             </button>
           </div>
 

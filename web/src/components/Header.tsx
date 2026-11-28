@@ -7,7 +7,7 @@ export function Header() {
         gap: '0.65rem',
         padding: '1.1rem 2rem',
         borderBottom: '1px solid var(--sage-light)',
-        background: 'rgba(251,246,233,0.96)',
+        background: 'var(--bg)',
         backdropFilter: 'blur(8px)',
         position: 'sticky',
         top: 0,
@@ -20,7 +20,7 @@ export function Header() {
         <rect x="12" y="13" width="18" height="14" rx="6" fill="var(--green-dark)" />
         <polygon points="19,27 26,27 24,31" fill="var(--green-dark)" />
       </svg>
-      <span style={{ fontFamily: "'Cooper Md BT', serif", fontSize: '1.15rem' }}>convolyzer.</span>
+      <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>convolyzer.</span>
     </header>
   );
 }

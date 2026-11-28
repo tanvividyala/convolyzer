@@ -6,7 +6,7 @@ import { computeTopEmojis, computeTopWords, wordUsageTrend } from '../lib/wordSt
 import { BarList } from './BarList';
 import { LineChart } from './LineChart';
 
-const COLORS = ['#f1a97a', '#5b8fc9', '#d85455', '#91ad94'];
+const COLORS = ['#eda23e', '#5f9385', '#e2645d', '#8ba07e'];
 const TABS = ['Track a word', 'Top words', 'Top emojis'] as const;
 type Tab = (typeof TABS)[number];
 
@@ -23,8 +23,8 @@ export function WordEmojiPanel({ turns, authors }: WordEmojiPanelProps) {
 
   return (
     <div>
-      <h2>Word &amp; Emoji Analysis</h2>
-      <p style={{ marginBottom: '1.25rem' }}>Track a specific word over time, or see what comes up most often overall.</p>
+      <h2>Words and emoji</h2>
+      <p style={{ marginBottom: '1.25rem' }}>Track one word over time, or see which words and emoji come up most.</p>
 
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         {TABS.map((t) => (
@@ -198,7 +198,7 @@ function TopEmojisTab({ turns, authors }: { turns: Turn[]; authors: string[] }) 
         <input type="range" min={5} max={50} step={5} value={count} onChange={(e) => setCount(Number(e.target.value))} />
       </label>
 
-      <BarList items={topEmojis.map((e) => ({ label: e.emoji, value: e.count }))} color="#d85455" />
+      <BarList items={topEmojis.map((e) => ({ label: e.emoji, value: e.count }))} color="#e2645d" />
     </div>
   );
 }

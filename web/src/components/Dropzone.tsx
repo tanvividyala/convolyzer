@@ -11,11 +11,14 @@ interface Entry {
 
 interface DropzoneProps {
   onReady: (files: ParsedFile[]) => void;
+  accept?: string;
+  title?: string;
+  hint?: string;
 }
 
 let nextId = 0;
 
-export function Dropzone({ onReady }: DropzoneProps) {
+export function Dropzone({ onReady, accept = '.csv,.json,.txt', title = 'Drag in conversation exports', hint = 'CSV, JSON or TXT. Drop as many files as you want.' }: DropzoneProps) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -48,7 +51,7 @@ export function Dropzone({ onReady }: DropzoneProps) {
   const totalMessages = okFiles.reduce((sum, e) => sum + e.result.parsed.messages.length, 0);
 
   return (
-    <section className="section-wrap" style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem' }}>
+    <section className="section-wrap">
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -67,15 +70,13 @@ export function Dropzone({ onReady }: DropzoneProps) {
           transition: 'background-color 0.15s, border-color 0.15s',
         }}
       >
-        <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Drag in conversation exports</div>
-        <div style={{ fontSize: '0.85rem', opacity: 0.7 }}>
-          CSV, JSON, or TXT from iMessage, Instagram, Discord, Google Chat. Drop as many files as you want.
-        </div>
+        <div style={{ fontWeight: 600, marginBottom: '0.25rem' }}>{title}</div>
+        <div style={{ fontSize: '0.85rem', opacity: 0.7 }}>{hint}</div>
         <input
           ref={inputRef}
           type="file"
           multiple
-          accept=".csv,.json,.txt"
+          accept={accept}
           style={{ display: 'none' }}
           onChange={(e) => e.target.files && addFiles(e.target.files)}
         />

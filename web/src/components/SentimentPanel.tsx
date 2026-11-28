@@ -5,7 +5,7 @@ import { dailyAggregates, sentimentTrend } from '../lib/sentimentAgg';
 import { MoodCalendar } from './MoodCalendar';
 import { SentimentChart } from './SentimentChart';
 
-const COLORS = ['#f1a97a', '#5b8fc9', '#d85455', '#91ad94'];
+const COLORS = ['#eda23e', '#5f9385', '#e2645d', '#8ba07e'];
 const TREND_FREQS = ['Daily', 'Weekly', 'Monthly'] as const;
 type TrendFreq = (typeof TREND_FREQS)[number];
 
@@ -39,10 +39,10 @@ export function SentimentPanel({ turns, authors }: SentimentPanelProps) {
 
   return (
     <div>
-      <h2>Emotional Trajectory</h2>
+      <h2>Mood over time</h2>
       <p style={{ marginBottom: '1.25rem' }}>
-        A sentiment score for every message, scored instantly in your browser, rolled up into a year-view mood grid and a trend line.
-        Sarcasm and inside jokes will fool any scorer, so read it as a vibe, not a verdict.
+        Every message gets a sentiment score in your browser, rolled up into a mood calendar and a trend line. Sarcasm and inside jokes
+        fool any scorer, so treat it as a rough read.
       </p>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>

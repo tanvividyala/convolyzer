@@ -25,12 +25,12 @@ export const NEGATIVE_PATTERNS: Pattern[] = ['criticism', 'defensiveness', 'cont
 export const POSITIVE_PATTERNS: Pattern[] = ['validation', 'repair_attempt'];
 
 export const PATTERN_COLORS: Record<Pattern, string> = {
-  criticism: '#d85455',
-  defensiveness: '#f1a97a',
+  criticism: '#e2645d',
+  defensiveness: '#eda23e',
   contempt: '#a03a5b',
   stonewalling: '#7a7a7a',
   validation: '#43a06b',
-  repair_attempt: '#5b8fc9',
+  repair_attempt: '#5f9385',
 };
 
 export const PATTERN_LABELS: Record<Pattern, string> = {

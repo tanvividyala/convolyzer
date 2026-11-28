@@ -11,16 +11,17 @@
 }
 
 :root {
-  --cream: #fbf6e9;
-  --cream-dark: #f3ecd7;
-  --green-dark: #2f3a26;
-  --red: #d85455;
-  --sage: #91ad94;
-  --sage-light: #c8d6c9;
-  --peach: #f1a97a;
-  --peach-light: #f9d4ba;
-  --blue: #5b8fc9;
-  --paper: #fffcf3;
+  --cream: #fcfaf2;
+  --cream-dark: #f5eeda;
+  --green-dark: #3a2420;
+  --red: #e2645d;
+  --sage: #8ba07e;
+  --sage-light: #d4ddc9;
+  --peach: #eda23e;
+  --peach-light: #fbdcac;
+  --blue: #5f9385;
+  --paper: #fffdf9;
+  --bg: #fcfcfc;
   --font-display: 'Cooper Md BT', serif;
   --font-body: 'DM Sans', sans-serif;
   --font-mono: 'DM Mono', monospace;
@@ -43,7 +44,7 @@ body {
 
 body {
   font-family: var(--font-body);
-  background: var(--cream);
+  background: var(--bg);
   color: var(--green-dark);
   line-height: 1.65;
 }
@@ -74,6 +75,12 @@ h2 {
 p {
   font-size: 1rem;
   opacity: 0.85;
+}
+
+a {
+  color: var(--green-dark);
+  text-decoration-color: var(--peach);
+  text-underline-offset: 2px;
 }
 
 strong {
@@ -127,7 +134,7 @@ h3 {
 
 .btn-ghost {
   background: transparent;
-  color: var(--peach);
+  color: var(--green-dark);
   border: 1.5px solid var(--peach);
 }
 .btn-ghost:hover {
@@ -214,5 +221,56 @@ select:focus-visible,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.platform-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  background: var(--paper);
+  border: 1.5px solid var(--sage-light);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: var(--green-dark);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.platform-card:hover {
+  border-color: var(--peach);
+  transform: translateY(-2px);
+}
+.platform-card svg {
+  color: var(--red);
+}
+.platform-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+.platform-detail {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.platform-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .platform-grid,
+  .platform-options {
+    grid-template-columns: 1fr;
   }
 }

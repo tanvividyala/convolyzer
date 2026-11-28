@@ -9,7 +9,6 @@ interface ChatDbImporterProps {
 const COPY_COMMAND = 'cp ~/Library/Messages/chat.db ~/Desktop/chat.db';
 
 export function ChatDbImporter({ onReady }: ChatDbImporterProps) {
-  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [handle, setHandle] = useState<ChatDbHandle | null>(null);
@@ -82,18 +81,9 @@ export function ChatDbImporter({ onReady }: ChatDbImporterProps) {
   const visible = handle ? handle.chats.filter((c) => c.label.toLowerCase().includes(filter.toLowerCase())) : [];
 
   return (
-    <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 2rem 2rem', textAlign: 'center' }}>
-      <button className="btn btn-ghost" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {open ? 'Hide the chat.db reader' : 'Have a Mac? Read chat.db here instead'}
-      </button>
-
-      {open && (
-        <div className="card" style={{ marginTop: '1rem', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h3 style={{ fontSize: '1.05rem' }}>Read your Messages database in this tab</h3>
-          <p>
-            You have two options for iMessage: upload a txt export above, or skip the export tool and load the Messages database directly.
-            Everything below runs in your browser, and nothing is uploaded.
-          </p>
+        <div className="card" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <h3 style={{ fontSize: '1.05rem' }}>Option 1: read chat.db in this tab (Mac)</h3>
+          <p>Your database is read in the browser and never uploaded.</p>
           <ol style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             <li>
               Open Terminal (it needs Full Disk Access in System Settings under Privacy &amp; Security) and copy the database:
@@ -101,7 +91,7 @@ export function ChatDbImporter({ onReady }: ChatDbImporterProps) {
                 {COPY_COMMAND}
               </pre>
             </li>
-            <li>Drop the copied file below, or choose it from your Desktop.</li>
+            <li>Click Choose chat.db and pick the copy on your Desktop.</li>
             <li>Pick the chats you want, then download a txt or open them straight in the dashboard.</li>
           </ol>
 
@@ -160,7 +150,5 @@ export function ChatDbImporter({ onReady }: ChatDbImporterProps) {
             </>
           )}
         </div>
-      )}
-    </section>
   );
 }

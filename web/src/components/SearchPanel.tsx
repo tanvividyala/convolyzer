@@ -68,10 +68,10 @@ export function SearchPanel({ turns }: SearchPanelProps) {
 
   return (
     <div>
-      <h2>Semantic Search</h2>
+      <h2>Search by meaning</h2>
       <p style={{ marginBottom: '1.25rem' }}>
-        Ask "when did we talk about X" and get the relevant moments back, matched by meaning, not just exact words. Pick a date range,
-        build the index once, then search. Everything runs in your browser.
+        Ask something like "when did we talk about the trip" and get back the moments that match in meaning, even when the exact words
+        differ. Pick a date range, build the index once, then search. The index is built in your browser.
       </p>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>

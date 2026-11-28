@@ -109,10 +109,10 @@ export function sentimentToBucket(value: number | null | undefined): MoodBucket 
 
 export const MOOD_COLORS: Record<MoodBucket, string> = {
   'very-pos': '#43a06b',
-  pos: '#91ad94',
-  neutral: '#f3ecd7',
-  neg: '#f1a97a',
-  'very-neg': '#d85455',
+  pos: '#8ba07e',
+  neutral: '#f5eeda',
+  neg: '#eda23e',
+  'very-neg': '#e2645d',
   'no-data': '#efe9d8',
 };
 

@@ -4,7 +4,7 @@ import { buildTrend } from '../lib/dateBuckets';
 import { LineChart } from './LineChart';
 
 const FREQUENCIES: Frequency[] = ['Daily', 'Weekly', 'Monthly', 'Yearly'];
-const COLORS = ['#f1a97a', '#5b8fc9', '#d85455', '#91ad94'];
+const COLORS = ['#eda23e', '#5f9385', '#e2645d', '#8ba07e'];
 
 interface TrendsPanelProps {
   messages: Message[];
@@ -25,7 +25,7 @@ export function TrendsPanel({ messages, authors }: TrendsPanelProps) {
 
   return (
     <div>
-      <h2>Messages Over Time</h2>
+      <h2>Messages over time</h2>
       <div className="card">
         <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
           {FREQUENCIES.map((f) => (

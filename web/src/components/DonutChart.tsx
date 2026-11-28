@@ -1,4 +1,4 @@
-const COLORS = ['#f1a97a', '#91ad94', '#5b8fc9', '#d85455', '#c8d6c9', '#2f3a26'];
+const COLORS = ['#eda23e', '#8ba07e', '#5f9385', '#e2645d', '#d4ddc9', '#3a2420'];
 
 interface DonutChartProps {
   data: { label: string; value: number }[];

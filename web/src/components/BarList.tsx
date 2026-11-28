@@ -14,7 +14,7 @@ export function BarList({ items, color = 'var(--peach)' }: BarListProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       {items.map((it, i) => (
         <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: 110, fontSize: '0.9rem', textAlign: 'right', flexShrink: 0, fontFamily: "'DM Mono', monospace" }} title={it.label}>
+          <div style={{ width: 110, fontSize: '0.9rem', textAlign: 'right', flexShrink: 0, fontFamily: 'var(--font-mono)' }} title={it.label}>
             {it.label}
           </div>
           <div style={{ flex: 1, background: 'var(--cream-dark)', borderRadius: 6, overflow: 'hidden', height: 22 }}>
