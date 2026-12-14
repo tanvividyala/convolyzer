@@ -23,9 +23,6 @@
   --paper: #fefefe;
   --header-h: 4.2rem;
   --neutral-line: #e8e8e6;
-  --brand-imessage: #34da50;
-  --brand-instagram: #ff0069;
-  --brand-discord: #5865f2;
   --bg: #fcfcfc;
   --font-display: 'Cooper Md BT', serif;
   --font-body: 'DM Sans', sans-serif;
@@ -255,9 +252,7 @@ select:focus-visible,
   border-color: var(--peach);
   transform: translateY(-2px);
 }
-.brand-icon--imessage { fill: var(--brand-imessage); }
-.brand-icon--instagram { fill: var(--brand-instagram); }
-.brand-icon--discord { fill: var(--brand-discord); }
+.brand-icon { fill: var(--sage); }
 
 .screen {
   flex: 1;

@@ -8,9 +8,9 @@ const OPTIONS: { id: PlatformRoute; name: string; detail: string; icon: SimpleIc
   { id: 'discord', name: 'Discord', detail: 'CSV from DiscordChatExporter', icon: siDiscord },
 ];
 
-function BrandIcon({ icon, id }: { icon: SimpleIcon; id: PlatformRoute }) {
+function BrandIcon({ icon }: { icon: SimpleIcon }) {
   return (
-    <svg className={`brand-icon brand-icon--${id}`} viewBox="0 0 24 24" width={40} height={40} aria-hidden="true">
+    <svg className="brand-icon" viewBox="0 0 24 24" width={40} height={40} aria-hidden="true">
       <path d={icon.path} />
     </svg>
   );
@@ -27,7 +27,7 @@ export function PlatformPicker({ onPick, onSample }: PlatformPickerProps) {
       <div className="platform-grid">
         {OPTIONS.map(({ id, name, detail, icon }) => (
           <button key={id} type="button" className="platform-card" onClick={() => onPick(id)}>
-            <BrandIcon icon={icon} id={id} />
+            <BrandIcon icon={icon} />
             <span className="platform-name">{name}</span>
             <span className="platform-detail">{detail}</span>
           </button>
