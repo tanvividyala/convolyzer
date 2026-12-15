@@ -13,11 +13,13 @@ import { WordEmojiPanel } from './components/WordEmojiPanel';
 import { MirroringPanel } from './components/MirroringPanel';
 import { SearchPanel } from './components/SearchPanel';
 import { SummaryPanel } from './components/SummaryPanel';
+import { ConversationReader } from './components/ConversationReader';
 import { computeStats } from './lib/stats';
 import { toTurns } from './lib/turns';
 import { generateSampleMessages } from './lib/sampleData';
 
 type Stage = 'upload' | 'map-authors' | 'loading' | 'dashboard';
+type Tab = 'dashboard' | 'conversation';
 
 const ROUTES: PlatformRoute[] = ['imessage', 'instagram', 'discord', 'other'];
 
@@ -28,6 +30,7 @@ function readRoute(): PlatformRoute | null {
 
 function App() {
   const [stage, setStage] = useState<Stage>('upload');
+  const [tab, setTab] = useState<Tab>('dashboard');
   const [route, setRoute] = useState<PlatformRoute | null>(readRoute);
 
   useEffect(() => {
@@ -89,6 +92,7 @@ function App() {
     setAuthors([]);
     setPending(null);
     setStage('upload');
+    setTab('dashboard');
     goTo(null);
   }
 
@@ -113,15 +117,24 @@ function App() {
 
       {stage === 'dashboard' && (
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '2.5rem 2rem 4rem', display: 'flex', flexDirection: 'column', gap: '2.5rem', width: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div className="section-label" style={{ marginBottom: 0 }}>
-              Dashboard
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <div role="tablist" aria-label="View" style={{ display: 'flex', gap: '0.5rem' }}>
+              <button role="tab" aria-selected={tab === 'dashboard'} className={`pill-toggle${tab === 'dashboard' ? ' active' : ''}`} onClick={() => setTab('dashboard')}>
+                Dashboard
+              </button>
+              <button role="tab" aria-selected={tab === 'conversation'} className={`pill-toggle${tab === 'conversation' ? ' active' : ''}`} onClick={() => setTab('conversation')}>
+                Conversation
+              </button>
             </div>
             <button className="btn btn-ghost" onClick={handleReset}>
               Start over
             </button>
           </div>
 
+          {tab === 'conversation' ? (
+            <ConversationReader turns={turns} authors={authors} />
+          ) : (
+            <>
           <QuickStats stats={stats} authors={authors} />
           <TrendsPanel messages={messages} authors={authors} />
           <DistributionPanel turns={turns} authors={authors} />
@@ -129,6 +142,8 @@ function App() {
           <SummaryPanel messages={messages} authors={authors} />
           <MirroringPanel turns={turns} authors={authors} />
           <SearchPanel turns={turns} />
+            </>
+          )}
         </div>
       )}
     </>

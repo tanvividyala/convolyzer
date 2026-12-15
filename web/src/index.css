@@ -380,3 +380,7 @@ select:focus-visible,
   white-space: nowrap;
   z-index: 2;
 }
+
+.reader-msg:hover {
+  background: color-mix(in srgb, var(--sage-light) 35%, transparent);
+}

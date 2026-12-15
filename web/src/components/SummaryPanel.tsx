@@ -74,7 +74,7 @@ export function SummaryPanel({ messages, authors }: SummaryPanelProps) {
     <div>
       <h2>Daily summaries</h2>
       <p style={{ marginBottom: '1.25rem' }}>
-        Pick a day and Claude will sort its messages into the separate conversations you had, with a short summary of each.
+        Pick a day and this tool will sort your messages into the separate conversations you had, with a short summary of each.
       </p>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
